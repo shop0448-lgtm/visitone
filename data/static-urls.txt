@@ -70,3 +70,5 @@
 /partner/|0.5|monthly
 /lp/003-changwon-xi-the-sky|0.9|weekly
 /lp/004-hyangnam-lottecastle-signature|0.9|weekly
+/lp/005-cheonanasan-grandcity-feelhaus|0.9|weekly
+/lp/006-songpa-hillstate-the-grid|0.9|weekly
