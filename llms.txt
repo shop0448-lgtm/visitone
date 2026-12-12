@@ -2,11 +2,11 @@
 
 > 전국 아파트·오피스텔·무순위·민간임대 분양정보와 청약 일정, 분양가, 경쟁률, 당첨 가점, 분양권 프리미엄, 주변 실거래가 비교를 매일 자동으로 정리하는 분양·청약 정보 플랫폼입니다. 데이터 출처는 한국부동산원 청약홈·국토교통부 실거래가 공개 API(공공데이터)이며, VISIT ONE은 개별 단지의 사업주체나 분양대행사가 아닙니다.
 
-기준일: 2026-12-12 · 하루 2회(06시·12시 KST) 자동 업데이트 · 운영: 제이에이치기획(대표 하진훈) · shop0448@gmail.com
+기준일: 2026-12-13 · 하루 2회(06시·12시 KST) 자동 업데이트 · 운영: 제이에이치기획(대표 하진훈) · shop0448@gmail.com
 
 ## 주요 페이지
 
-- [전국 분양정보](https://visitone.co.kr/bunyang/): 지역·유형·청약 상태별 분양 단지 목록 (668개 단지, 진행 중 85개)
+- [전국 분양정보](https://visitone.co.kr/bunyang/): 지역·유형·청약 상태별 분양 단지 목록 (665개 단지, 진행 중 81개)
 - [청약캘린더](https://visitone.co.kr/calendar/): 이번 달·다음 달 청약 접수, 당첨 발표, 계약 일정
 - [분양맵](https://visitone.co.kr/map/): 전국 분양 단지를 지도에서 확인
 - [무순위·잔여세대](https://visitone.co.kr/remain/): 무순위(줍줍)·잔여세대 공고
@@ -20,10 +20,10 @@
 ## 지역별 분양정보
 
 - [서울 분양정보](https://visitone.co.kr/bunyang/seoul/): 89개 단지
-- [경기 분양정보](https://visitone.co.kr/bunyang/gyeonggi/): 310개 단지
+- [경기 분양정보](https://visitone.co.kr/bunyang/gyeonggi/): 309개 단지
 - [인천 분양정보](https://visitone.co.kr/bunyang/incheon/): 90개 단지
 - [부산 분양정보](https://visitone.co.kr/bunyang/busan/): 50개 단지
-- [대구 분양정보](https://visitone.co.kr/bunyang/daegu/): 6개 단지
+- [대구 분양정보](https://visitone.co.kr/bunyang/daegu/): 5개 단지
 - [광주 분양정보](https://visitone.co.kr/bunyang/gwangju/): 10개 단지
 - [대전 분양정보](https://visitone.co.kr/bunyang/daejeon/): 16개 단지
 - [울산 분양정보](https://visitone.co.kr/bunyang/ulsan/): 13개 단지
@@ -32,7 +32,7 @@
 - [충북 분양정보](https://visitone.co.kr/bunyang/chungbuk/): 10개 단지
 - [충남 분양정보](https://visitone.co.kr/bunyang/chungnam/): 18개 단지
 - [전북 분양정보](https://visitone.co.kr/bunyang/jeonbuk/): 8개 단지
-- [전남 분양정보](https://visitone.co.kr/bunyang/jeonnam/): 5개 단지
+- [전남 분양정보](https://visitone.co.kr/bunyang/jeonnam/): 4개 단지
 - [경북 분양정보](https://visitone.co.kr/bunyang/gyeongbuk/): 8개 단지
 - [경남 분양정보](https://visitone.co.kr/bunyang/gyeongnam/): 15개 단지
 - [제주 분양정보](https://visitone.co.kr/bunyang/jeju/): 3개 단지
@@ -130,11 +130,11 @@
 - [두산위브 트레지움 익산](https://visitone.co.kr/danji/2026000559/): 전북특별자치도 익산시 동산동 · 아파트 251세대 · 계약 예정 · 접수 2026-11-23 · 분양가 3억 5,289만 ~ 4억 8,422만
 - [구미 파크원 데시앙](https://visitone.co.kr/danji/2026000536/): 경상북도 구미시 도량동 · 아파트 1,355세대 · 계약 예정 · 접수 2026-11-23 · 분양가 5억 2,100만 ~ 7억 800만
 - [호반써밋 초량](https://visitone.co.kr/danji/2026000566/): 부산광역시 동구 초량3동 · 아파트 236세대 · 계약 예정 · 접수 2026-11-23 · 분양가 5억 4,820만 ~ 7억 4,680만
-- [더샵 트리센트(조합원 자격상실 세대분)](https://visitone.co.kr/danji/2026000563/): 부산광역시 남구 문현동 · 아파트 103세대 · 계약 예정 · 접수 2026-11-23 · 분양가 6억 2,800만 ~ 8억 4,900만
+- [더샵 트리센트(조합원 자격상실 세대분)](https://visitone.co.kr/danji/2026000563/): 부산광역시 남구 문현동 · 아파트 103세대 · 계약 진행중 · 접수 2026-11-23 · 분양가 6억 2,800만 ~ 8억 4,900만
 - [해링턴 플레이스 문래](https://visitone.co.kr/danji/2026000560/): 서울특별시 영등포구 문래동3가 · 아파트 218세대 · 계약 예정 · 접수 2026-11-23 · 분양가 17억 7,500만 ~ 18억 2,700만
 - [화정1지구 아르엘](https://visitone.co.kr/danji/2026000558/): 울산광역시 동구 화정동 · 아파트 802세대 · 계약 예정 · 접수 2026-11-23 · 분양가 4억 3,590만 ~ 6억 1,310만
 - [엘리프 논산 디에디션](https://visitone.co.kr/danji/2026000540/): 충청남도 논산시 내동3지구 · 아파트 499세대 · 계약 예정 · 접수 2026-11-23 · 분양가 5억 800만 ~ 5억 3,200만
-- [아르뮤제자이](https://visitone.co.kr/danji/2026000576/): 경기도 안산시 상록구 · 아파트 984세대 · 계약 예정 · 접수 2026-11-23 · 분양가 10억 9,900만 ~ 14억 840만
+- [아르뮤제자이](https://visitone.co.kr/danji/2026000576/): 경기도 안산시 상록구 · 아파트 984세대 · 계약 진행중 · 접수 2026-11-23 · 분양가 10억 9,900만 ~ 14억 840만
 - [부천대장 하우스토리 디센트(부천대장지구 A2BL) 공공분양주택](https://visitone.co.kr/danji/2026000457/): 경기도 부천시 오정구 · 아파트 548세대 · 계약 예정 · 접수 2026-11-23 · 분양가 6억 1,345만 ~ 8억 5,406만
 - [경희궁 에피트](https://visitone.co.kr/danji/2026000505/): 서울특별시 종로구 교남동 · 아파트 134세대 · 계약 예정 · 접수 2026-11-25 · 분양가 11억 8,241만 ~ 25억 7,484만
 - [고창 데시앙 2블록(공공분양)](https://visitone.co.kr/danji/2026000598/): 전북특별자치도 고창군 덕산지구 · 아파트 180세대 · 계약 예정 · 접수 2026-11-30 · 분양가 4억 2,440만 ~ 4억 2,620만
