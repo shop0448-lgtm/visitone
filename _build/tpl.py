@@ -10,7 +10,7 @@ MARK = ('<svg class="mk" viewBox="0 0 80 100" aria-hidden="true"><path d="M10 96
         '<path d="M50 22 L50 96" fill="none" stroke="currentColor" stroke-width="5"/></svg>')
 
 NAV = ('<a href="/bunyang/">분양정보</a><a href="/map/">분양맵</a><a href="/calendar/">청약캘린더</a><a href="/remain/">무순위·잔여</a>'
-       '<a href="/%EC%B2%AD%EC%95%BD%EA%B0%80%EC%A0%90%EA%B3%84%EC%82%B0%EA%B8%B0/">가점 계산기</a><a href="/#sites">추천 현장</a><a href="/news/">분양 소식</a>')
+       '<a href="/%EC%B2%AD%EC%95%BD%EA%B0%80%EC%A0%90%EA%B3%84%EC%82%B0%EA%B8%B0/">가점 계산기</a><a href="/%EC%B6%94%EC%B2%9C%EB%B6%84%EC%96%91/">추천분양</a><a href="/news/">분양 소식</a>')
 
 BIZ = ("상호 제이에이치기획 · 대표 하진훈 · 사업자등록번호 504-28-48757 · 통신판매업 신고 2021-진건퇴계원-278<br>"
        "경기도 남양주시 진건오남로105번길 6, 상가 303 · shop0448@gmail.com")
@@ -64,7 +64,7 @@ def page(root, path, title, desc, body, crumbs, jsonld, og_type="article", updat
 </main>
 <section class="book"><div class="wrap">
 <div><b>VISIT ONE 제휴 현장은 홍보관 방문 예약이 가능합니다</b><p>VISIT ONE이 직접 확인하고 소개하는 현장만 예약을 받습니다. 예약 시간에 전담 상담사가 1:1로 안내합니다.</p></div>
-<a href="/#sites">제휴 현장 보기</a>
+<a href="/%EC%B6%94%EC%B2%9C%EB%B6%84%EC%96%91/">추천분양 전체 보기</a>
 </div></section>
 <footer class="ft"><div class="wrap">
 <div class="ftl"><a class="logo" href="/">{MARK}<b>VISIT ONE</b></a><p>전국 분양정보와 청약 일정 · 제휴 현장 홍보관 방문 예약</p></div>

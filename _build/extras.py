@@ -399,6 +399,9 @@ def run(all_h, geo, updated):
     try: out += calc_page(all_h, updated)
     except Exception:
         import traceback; traceback.print_exc()
+    try: out += recommend_page(updated)
+    except Exception:
+        import traceback; traceback.print_exc()
     try: llms_txt(all_h, updated, policy, reps)
     except Exception as e: print("llms error", e)
     return [x if isinstance(x, tuple) else (x, "0.6", "monthly") for x in out]
@@ -1061,4 +1064,128 @@ def calc_page(all_h, updated):
     url = kpage("/청약가점계산기/", f"청약 가점 계산기 {G.TODAY.year} | 84점 만점 내 점수 바로 계산 · 당첨 가능 단지",
                 "청약 가점 계산기: 무주택 기간, 부양가족 수, 청약통장 가입 기간으로 내 가점(84점 만점)을 바로 계산하고, 내 점수로 당첨이 나왔던 최근 아파트 분양 단지를 찾아보세요.",
                 body, [("청약 가점 계산기", "/청약가점계산기/")], ld, updated)
+    return [(url, "0.9", "daily")]
+
+
+# ── 추천분양 (제휴 현장 모음) ── index.html의 SITES 목록을 그대로 읽어서 만든다
+SIDO_ORDER = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"]
+
+def load_sites():
+    s = open(os.path.join(G.ROOT, "index.html"), encoding="utf-8").read()
+    i = s.find("const SITES = ["); j = s.find("];", i)
+    js = s[i + len("const SITES = "):j + 1]
+    js = re.sub(r'(?m)([,\[{\]}])[ \t]*//.*$', r'\1', js)
+    js = re.sub(r'(?m)^[ \t]*//.*$', "", js)
+    js = re.sub(r'(?m)^(\s*)(\w+):', r'\1"\2":', js)
+    js = re.sub(r',(\s*[\]}])', r'\1', js)
+    return json.loads(js)
+
+def _kind(t):
+    if "오피스텔" in t: return "오피스텔"
+    if "지역주택조합" in t: return "지역주택조합"
+    if "도시형" in t: return "도시형생활주택"
+    return "아파트"
+
+RC_CSS = """<style>
+.rc{--ink:#0c0c0d;--gold:#c2a46d;--gold2:#d9c08e;--goldd:#9c7f48;--ivory:#f5f1e8;--paper:#fbf9f4;--muted:#6d6a64;--lined:#ddd5c4}
+.rc-hero{margin:0 calc(50% - 50vw) 0;padding:64px max(22px,calc(50vw - 560px)) 56px;background:radial-gradient(ellipse at 75% 20%,#1f1c17 0%,#0c0c0d 62%);color:var(--ivory);position:relative}
+.rc-hero:after{content:"";position:absolute;inset:18px max(10px,calc(50vw - 580px));border:1px solid rgba(194,164,109,.22);pointer-events:none}
+.rc-k{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.38em;color:var(--gold);margin-bottom:18px}
+.rc-k:before{content:"";width:42px;height:1px;background:var(--gold)}
+.rc-hero h1{font-family:"Noto Serif KR",serif;font-weight:500;font-size:clamp(30px,4vw,46px);line-height:1.3;margin:0 0 14px;color:var(--ivory);letter-spacing:-.01em}
+.rc-hero h1 em{font-style:normal;color:var(--gold2)}
+.rc-hero p{color:#b9b3a6;font-size:15.5px;line-height:1.8;max-width:620px;margin:0}
+.rc-st{display:flex;gap:0;margin-top:34px}
+.rc-st div{padding:2px 28px;border-left:1px solid rgba(194,164,109,.3)}.rc-st div:first-child{padding-left:0;border-left:0}
+.rc-st b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:48px;line-height:1;color:var(--gold2)}
+.rc-st span{font-size:12.5px;letter-spacing:.12em;color:#8e8a82}
+.rc-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 30px;margin:40px 0 8px;border-bottom:1px solid var(--lined)}
+.rc-f{display:flex;gap:24px;align-items:flex-end;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rc-f b{font-size:11.5px;letter-spacing:.2em;color:var(--goldd);padding-bottom:16px;flex:none}
+.rc-f button{background:none;border:0;padding:0 0 15px;cursor:pointer;font:inherit;font-size:14.5px;letter-spacing:.04em;color:var(--muted);position:relative;flex:none;white-space:nowrap}
+.rc-f button:hover{color:var(--ink)}
+.rc-f button[aria-pressed="true"]{color:var(--ink);font-weight:700}
+.rc-f button[aria-pressed="true"]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--goldd)}
+.rc-f button i{font-style:normal;font-family:"Cormorant Garamond",serif;font-size:14px;color:var(--goldd);margin-left:4px;vertical-align:super;line-height:0}
+.rc-unit{margin-left:auto;margin-bottom:10px;background:none;border:1px solid var(--goldd);color:var(--goldd);padding:7px 16px;font:inherit;font-size:12.5px;letter-spacing:.12em;cursor:pointer;flex:none}
+.rc-unit:hover{background:var(--goldd);color:#fff}
+.rc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:30px 0 10px}
+.rc-c{background:#fff;border:1px solid var(--lined);display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s}
+.rc-c:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.rc-ph{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#151517}
+.rc-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rc-c:hover .rc-ph img{transform:scale(1.05)}
+.rc-ph .st{position:absolute;top:18px;left:18px;border-radius:0;line-height:1.4;font-size:11px;letter-spacing:.2em;padding:7px 13px;background:var(--ink);color:var(--gold2)}
+.rc-ph .st:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#7bd389;margin-right:8px;vertical-align:middle;box-shadow:0 0 0 3px rgba(123,211,137,.2)}
+.rc-ph .hl{position:absolute;top:18px;right:18px;border-radius:0;line-height:1.4;font-size:11px;letter-spacing:.12em;padding:7px 13px;background:var(--gold);color:var(--ink);font-weight:500;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-ph .no{position:absolute;right:18px;bottom:8px;font-family:"Cormorant Garamond",serif;font-size:52px;line-height:1;color:rgba(255,255,255,.88)}
+.rc-bd{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1}
+.rc-ty{font-size:11.5px;letter-spacing:.22em;color:var(--goldd)}
+.rc-bd h2{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:21px;line-height:1.4;margin:8px 0 4px;color:var(--ink)}
+.rc-bd h2 a{color:inherit;text-decoration:none}
+.rc-ad{font-size:13.5px;color:var(--muted)}
+.rc-dl{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0;border-top:1px solid var(--lined);border-bottom:1px solid var(--lined)}
+.rc-dl div{padding:10px 4px;text-align:center}.rc-dl div+div{border-left:1px solid var(--lined)}
+.rc-dl dt{font-size:11.5px;color:var(--muted);letter-spacing:.08em}
+.rc-dl dd{margin:2px 0 0;font-family:"Noto Serif KR",serif;font-size:15px;color:var(--ink)}
+.rc-tg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.rc-tg span{font-size:12.5px;color:var(--ink);background:var(--ivory);padding:5px 11px}
+.rc-tg span:first-child{background:var(--ink);color:var(--gold2)}
+.rc-ac{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.rc-ac a{display:flex;align-items:center;justify-content:center;padding:14px 8px;font-size:13.5px;letter-spacing:.1em;border:1px solid var(--ink);color:var(--ink);background:#fff;text-decoration:none;transition:all .25s}
+.rc-ac a:hover{background:var(--ivory)}
+.rc-ac a.p{background:var(--ink);color:var(--gold2)}.rc-ac a.p:hover{background:#2a2a2d}
+.rc-none{display:none;text-align:center;color:var(--muted);padding:50px 0;border:1px dashed var(--lined);margin-top:30px}
+.rc-note{font-size:12.5px;color:#8e8a82;margin:22px 0 10px;line-height:1.8}
+@media (max-width:1024px){.rc-g{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.rc-g{grid-template-columns:1fr}.rc-hero{padding:44px 22px 40px}.rc-hero:after{inset:10px}.rc-st div{padding:2px 18px}.rc-st b{font-size:38px}.rc-bar{gap:4px 20px}.rc-unit{margin:8px 0 10px}}
+</style>"""
+
+RC_JS = """<script>
+(function(){
+var st={sido:"",kind:""},cards=[].slice.call(document.querySelectorAll(".rc-c"));
+function apply(){var n=0;cards.forEach(function(c){var ok=(!st.sido||c.dataset.sido===st.sido)&&(!st.kind||c.dataset.kind===st.kind);c.hidden=!ok;if(ok)n++;});
+document.getElementById("rcNone").style.display=n?"none":"block";}
+document.querySelectorAll(".rc-f[data-k]").forEach(function(g){var k=g.dataset.k;g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});st[k]=b.dataset.v;apply();});});
+var py=false,ub=document.getElementById("rcUnit");
+ub.addEventListener("click",function(){py=!py;ub.textContent=py?"㎡로 보기":"평으로 보기";
+document.querySelectorAll("[data-m2]").forEach(function(el){el.textContent=py?el.dataset.m2.replace(/\\d+(\\.\\d+)?/g,function(m){return Math.round(parseFloat(m)*0.3025)}).replace(/㎡/g,"평"):el.dataset.m2;});});
+})();
+</script>"""
+
+def recommend_page(updated):
+    sites = load_sites()
+    sidos = [x["addr"].split()[0] for x in sites]
+    kinds = [_kind(x["type"]) for x in sites]
+    so = sorted(set(sidos), key=lambda s: SIDO_ORDER.index(s) if s in SIDO_ORDER else 99)
+    ko = [k for k in ["아파트", "오피스텔", "지역주택조합", "도시형생활주택"] if k in kinds]
+    chip = lambda k, opts, cnt: (f'<div class="rc-f" data-k="{k}" role="group" aria-label="{"지역" if k == "sido" else "유형"}"><b>{"REGION" if k == "sido" else "TYPE"}</b><button type="button" data-v="" aria-pressed="true">전체<i>{len(sites)}</i></button>'
+                                 + "".join(f'<button type="button" data-v="{esc(o)}" aria-pressed="false">{esc(o)}<i>{cnt.count(o)}</i></button>' for o in opts) + '</div>')
+    cards = []
+    stl = {"open": "모집중", "soon": "오픈 예정", "closed": "마감"}
+    for x, sd, kd in zip(sites, sidos, kinds):
+        url = "/" + x["url"].lstrip("/")
+        dl = "".join(f'<div><dt>{esc(a)}</dt><dd{(" data-m2=" + chr(34) + esc(b) + chr(34)) if "㎡" in b else ""}>{esc(b)}</dd></div>' for a, b in x.get("stats", [])[:3])
+        cards.append(
+            f'<article class="rc-c" data-sido="{esc(sd)}" data-kind="{esc(kd)}"><a class="rc-ph" href="{esc(url)}"><img src="/{esc(x["img"].lstrip("/"))}" alt="{esc(x["name"])}" loading="lazy">'
+            f'<span class="st">{stl.get(x.get("status"), "모집중")}</span>' + (f'<span class="hl">{esc(x["highlight"])}</span>' if x.get("highlight") else "") + f'<span class="no">{len(cards) + 1:02d}</span></a>'
+            f'<div class="rc-bd"><div class="rc-ty">{esc(x["type"])}</div><h2><a href="{esc(url)}">{esc(x["name"])}</a></h2>'
+            f'<div class="rc-ad">{esc(x["addr"])}</div><dl class="rc-dl">{dl}</dl>'
+            f'<div class="rc-tg">' + "".join(f"<span>{esc(t)}</span>" for t in x.get("tags", [])[:4]) + '</div>'
+            f'<div class="rc-ac"><a href="{esc(url)}">현장 자세히 보기</a><a class="p" href="/?book={esc(x["id"])}#reserve">방문 예약</a></div></div></article>')
+    body = (RC_CSS + '<div class="rc">'
+            f'<section class="rc-hero"><div class="rc-k">RECOMMENDED</div><h1>지금 상담 가능한 <em>추천분양</em></h1>'
+            '<p>비지트원이 직접 확인하고 소개하는 분양 현장입니다. 현장 자료를 살펴보고, 마음에 드는 현장은 홍보관 방문까지 바로 예약하세요.</p>'
+            f'<div class="rc-st"><div><b>{len(sites)}</b><span>추천 현장</span></div><div><b>{len(so)}</b><span>지역</span></div><div><b>{len(ko)}</b><span>유형</span></div></div></section>'
+            '<div class="rc-bar">' + chip("sido", so, sidos) + chip("kind", ko, kinds)
+            + '<button type="button" id="rcUnit" class="rc-unit">평으로 보기</button></div>'
+            + '<div class="rc-g">' + "".join(cards) + '</div><p class="rc-none" id="rcNone">조건에 맞는 현장이 없습니다. 다른 지역이나 유형을 선택해 보세요.</p>'
+            + '<p class="rc-note">현장 정보는 사업 주체가 제공한 자료를 바탕으로 하며, 계약 조건은 홍보관 상담 시 최종 확인하세요. 새로 소개하는 현장이 앞에 표시됩니다.</p></div>'
+            + RC_JS)
+    ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "VISIT ONE 추천분양", "numberOfItems": len(sites),
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["name"], "url": G.SITE + "/" + x["url"].lstrip("/")} for i, x in enumerate(sites)]}]
+    url = kpage("/추천분양/", f"추천분양 | 지금 상담 가능한 분양 현장 {len(sites)}곳",
+                "비지트원이 직접 확인한 추천분양 현장 모음. 서울·경기·인천·충청·경남 아파트, 오피스텔 분양 현장의 세대수, 타입, 혜택을 한눈에 보고 홍보관 방문까지 바로 예약하세요.",
+                body, [("추천분양", "/추천분양/")], ld, updated)
     return [(url, "0.9", "daily")]
