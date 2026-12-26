@@ -2,11 +2,11 @@
 
 > 전국 아파트·오피스텔·무순위·민간임대 분양정보와 청약 일정, 분양가, 경쟁률, 당첨 가점, 분양권 프리미엄, 주변 실거래가 비교를 매일 자동으로 정리하는 분양·청약 정보 플랫폼입니다. 데이터 출처는 한국부동산원 청약홈·국토교통부 실거래가 공개 API(공공데이터)이며, VISIT ONE은 개별 단지의 사업주체나 분양대행사가 아닙니다.
 
-기준일: 2026-12-25 · 하루 2회(06시·12시 KST) 자동 업데이트 · 운영: 제이에이치기획(대표 하진훈) · shop0448@gmail.com
+기준일: 2026-12-26 · 하루 2회(06시·12시 KST) 자동 업데이트 · 운영: 제이에이치기획(대표 하진훈) · shop0448@gmail.com
 
 ## 주요 페이지
 
-- [전국 분양정보](https://visitone.co.kr/bunyang/): 지역·유형·청약 상태별 분양 단지 목록 (668개 단지, 진행 중 74개)
+- [전국 분양정보](https://visitone.co.kr/bunyang/): 지역·유형·청약 상태별 분양 단지 목록 (665개 단지, 진행 중 74개)
 - [청약캘린더](https://visitone.co.kr/calendar/): 이번 달·다음 달 청약 접수, 당첨 발표, 계약 일정
 - [분양맵](https://visitone.co.kr/map/): 전국 분양 단지를 지도에서 확인
 - [무순위·잔여세대](https://visitone.co.kr/remain/): 무순위(줍줍)·잔여세대 공고
@@ -19,8 +19,8 @@
 
 ## 지역별 분양정보
 
-- [서울 분양정보](https://visitone.co.kr/bunyang/seoul/): 93개 단지
-- [경기 분양정보](https://visitone.co.kr/bunyang/gyeonggi/): 312개 단지
+- [서울 분양정보](https://visitone.co.kr/bunyang/seoul/): 92개 단지
+- [경기 분양정보](https://visitone.co.kr/bunyang/gyeonggi/): 311개 단지
 - [인천 분양정보](https://visitone.co.kr/bunyang/incheon/): 89개 단지
 - [부산 분양정보](https://visitone.co.kr/bunyang/busan/): 53개 단지
 - [대구 분양정보](https://visitone.co.kr/bunyang/daegu/): 5개 단지
@@ -34,7 +34,7 @@
 - [전북 분양정보](https://visitone.co.kr/bunyang/jeonbuk/): 9개 단지
 - [전남 분양정보](https://visitone.co.kr/bunyang/jeonnam/): 3개 단지
 - [경북 분양정보](https://visitone.co.kr/bunyang/gyeongbuk/): 8개 단지
-- [경남 분양정보](https://visitone.co.kr/bunyang/gyeongnam/): 11개 단지
+- [경남 분양정보](https://visitone.co.kr/bunyang/gyeongnam/): 10개 단지
 - [제주 분양정보](https://visitone.co.kr/bunyang/jeju/): 3개 단지
 
 ## 키워드별 분양정보
