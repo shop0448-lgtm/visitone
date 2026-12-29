@@ -2,11 +2,11 @@
 
 > 전국 아파트·오피스텔·무순위·민간임대 분양정보와 청약 일정, 분양가, 경쟁률, 당첨 가점, 분양권 프리미엄, 주변 실거래가 비교를 매일 자동으로 정리하는 분양·청약 정보 플랫폼입니다. 데이터 출처는 한국부동산원 청약홈·국토교통부 실거래가 공개 API(공공데이터)이며, VISIT ONE은 개별 단지의 사업주체나 분양대행사가 아닙니다.
 
-기준일: 2026-12-28 · 하루 2회(06시·12시 KST) 자동 업데이트 · 운영: 제이에이치기획(대표 하진훈) · shop0448@gmail.com
+기준일: 2026-12-29 · 하루 2회(06시·12시 KST) 자동 업데이트 · 운영: 제이에이치기획(대표 하진훈) · shop0448@gmail.com
 
 ## 주요 페이지
 
-- [전국 분양정보](https://visitone.co.kr/bunyang/): 지역·유형·청약 상태별 분양 단지 목록 (656개 단지, 진행 중 74개)
+- [전국 분양정보](https://visitone.co.kr/bunyang/): 지역·유형·청약 상태별 분양 단지 목록 (657개 단지, 진행 중 77개)
 - [청약캘린더](https://visitone.co.kr/calendar/): 이번 달·다음 달 청약 접수, 당첨 발표, 계약 일정
 - [분양맵](https://visitone.co.kr/map/): 전국 분양 단지를 지도에서 확인
 - [무순위·잔여세대](https://visitone.co.kr/remain/): 무순위(줍줍)·잔여세대 공고
@@ -19,7 +19,7 @@
 
 ## 지역별 분양정보
 
-- [서울 분양정보](https://visitone.co.kr/bunyang/seoul/): 92개 단지
+- [서울 분양정보](https://visitone.co.kr/bunyang/seoul/): 93개 단지
 - [경기 분양정보](https://visitone.co.kr/bunyang/gyeonggi/): 309개 단지
 - [인천 분양정보](https://visitone.co.kr/bunyang/incheon/): 84개 단지
 - [부산 분양정보](https://visitone.co.kr/bunyang/busan/): 52개 단지
@@ -27,13 +27,13 @@
 - [광주 분양정보](https://visitone.co.kr/bunyang/gwangju/): 8개 단지
 - [대전 분양정보](https://visitone.co.kr/bunyang/daejeon/): 17개 단지
 - [울산 분양정보](https://visitone.co.kr/bunyang/ulsan/): 13개 단지
-- [세종 분양정보](https://visitone.co.kr/bunyang/sejong/): 11개 단지
+- [세종 분양정보](https://visitone.co.kr/bunyang/sejong/): 10개 단지
 - [강원 분양정보](https://visitone.co.kr/bunyang/gangwon/): 5개 단지
 - [충북 분양정보](https://visitone.co.kr/bunyang/chungbuk/): 11개 단지
 - [충남 분양정보](https://visitone.co.kr/bunyang/chungnam/): 17개 단지
 - [전북 분양정보](https://visitone.co.kr/bunyang/jeonbuk/): 9개 단지
 - [전남 분양정보](https://visitone.co.kr/bunyang/jeonnam/): 3개 단지
-- [경북 분양정보](https://visitone.co.kr/bunyang/gyeongbuk/): 7개 단지
+- [경북 분양정보](https://visitone.co.kr/bunyang/gyeongbuk/): 8개 단지
 - [경남 분양정보](https://visitone.co.kr/bunyang/gyeongnam/): 10개 단지
 - [제주 분양정보](https://visitone.co.kr/bunyang/jeju/): 3개 단지
 
@@ -52,11 +52,11 @@
 - [2026년 10월 청약 분양정보](https://visitone.co.kr/%EC%B2%AD%EC%95%BD%EC%9D%BC%EC%A0%95/2026%EB%85%84-10%EC%9B%94/): 90개 단지
 - [2026년 11월 청약 분양정보](https://visitone.co.kr/%EC%B2%AD%EC%95%BD%EC%9D%BC%EC%A0%95/2026%EB%85%84-11%EC%9B%94/): 121개 단지
 - [2026년 12월 청약 분양정보](https://visitone.co.kr/%EC%B2%AD%EC%95%BD%EC%9D%BC%EC%A0%95/2026%EB%85%84-12%EC%9B%94/): 78개 단지
-- [2027년 1월 청약 분양정보](https://visitone.co.kr/%EC%B2%AD%EC%95%BD%EC%9D%BC%EC%A0%95/2027%EB%85%84-1%EC%9B%94/): 4개 단지
-- [아파트 분양정보](https://visitone.co.kr/%EB%B6%84%EC%96%91/%EC%95%84%ED%8C%8C%ED%8A%B8/): 211개 단지
+- [2027년 1월 청약 분양정보](https://visitone.co.kr/%EC%B2%AD%EC%95%BD%EC%9D%BC%EC%A0%95/2027%EB%85%84-1%EC%9B%94/): 7개 단지
+- [아파트 분양정보](https://visitone.co.kr/%EB%B6%84%EC%96%91/%EC%95%84%ED%8C%8C%ED%8A%B8/): 212개 단지
 - [오피스텔·도시형생활주택 분양정보](https://visitone.co.kr/%EB%B6%84%EC%96%91/%EC%98%A4%ED%94%BC%EC%8A%A4%ED%85%94/): 46개 단지
 - [민간임대 아파트 분양정보](https://visitone.co.kr/%EB%B6%84%EC%96%91/%EB%AF%BC%EA%B0%84%EC%9E%84%EB%8C%80/): 53개 단지
-- [무순위 청약(줍줍) 분양정보](https://visitone.co.kr/%EB%B6%84%EC%96%91/%EB%AC%B4%EC%88%9C%EC%9C%84-%EC%A4%8D%EC%A4%8D/): 199개 단지
+- [무순위 청약(줍줍) 분양정보](https://visitone.co.kr/%EB%B6%84%EC%96%91/%EB%AC%B4%EC%88%9C%EC%9C%84-%EC%A4%8D%EC%A4%8D/): 201개 단지
 - [임의공급 아파트 분양정보](https://visitone.co.kr/%EB%B6%84%EC%96%91/%EC%9E%84%EC%9D%98%EA%B3%B5%EA%B8%89/): 264개 단지
 - [자이 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EC%9E%90%EC%9D%B4/): 58개 단지
 - [힐스테이트 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%ED%9E%90%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%8A%B8/): 32개 단지
@@ -70,7 +70,7 @@
 - [에피트 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EC%97%90%ED%94%BC%ED%8A%B8/): 26개 단지
 - [호반써밋 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%ED%98%B8%EB%B0%98%EC%8D%A8%EB%B0%8B/): 15개 단지
 - [두산위브 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EB%91%90%EC%82%B0%EC%9C%84%EB%B8%8C/): 14개 단지
-- [서희스타힐스 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EC%84%9C%ED%9D%AC%EC%8A%A4%ED%83%80%ED%9E%90%EC%8A%A4/): 15개 단지
+- [서희스타힐스 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EC%84%9C%ED%9D%AC%EC%8A%A4%ED%83%80%ED%9E%90%EC%8A%A4/): 16개 단지
 - [중흥S-클래스 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EC%A4%91%ED%9D%A5S-%ED%81%B4%EB%9E%98%EC%8A%A4/): 11개 단지
 - [한화포레나 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%ED%95%9C%ED%99%94%ED%8F%AC%EB%A0%88%EB%82%98/): 9개 단지
 - [더휴 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EB%8D%94%ED%9C%B4/): 16개 단지
@@ -80,7 +80,7 @@
 - [어울림 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EC%96%B4%EC%9A%B8%EB%A6%BC/): 5개 단지
 - [센트레빌 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EC%84%BC%ED%8A%B8%EB%A0%88%EB%B9%8C/): 6개 단지
 - [하늘채 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%ED%95%98%EB%8A%98%EC%B1%84/): 6개 단지
-- [데시앙 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EB%8D%B0%EC%8B%9C%EC%95%99/): 8개 단지
+- [데시앙 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EB%8D%B0%EC%8B%9C%EC%95%99/): 9개 단지
 - [예미지 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EC%98%88%EB%AF%B8%EC%A7%80/): 5개 단지
 - [디에이치 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EB%94%94%EC%97%90%EC%9D%B4%EC%B9%98/): 2개 단지
 - [아크로 분양정보](https://visitone.co.kr/%EB%B8%8C%EB%9E%9C%EB%93%9C/%EC%95%84%ED%81%AC%EB%A1%9C/): 2개 단지
@@ -112,7 +112,7 @@
 ## 지금 청약 중·예정 단지 (상위 40)
 
 - [해링턴 스퀘어 과천](https://visitone.co.kr/danji/2026950078/): 경기도 과천시 과천지식정보타운 · 오피스텔 20세대 · 계약 진행중 · 접수 2026-09-08 · 분양가 16억 8,100만 ~ 18억 5,100만
-- [시흥하중지구 A-4블록 신혼희망타운(공공분양) 추가입주자모집](https://visitone.co.kr/danji/2026820011/): 경기도 시흥시 하중동 · 아파트 61세대 · 계약 예정 · 접수 2026-09-28 · 분양가 3억 6,707만 ~ 3억 9,358만
+- [시흥하중지구 A-4블록 신혼희망타운(공공분양) 추가입주자모집](https://visitone.co.kr/danji/2026820011/): 경기도 시흥시 하중동 · 아파트 61세대 · 계약 진행중 · 접수 2026-09-28 · 분양가 3억 6,707만 ~ 3억 9,358만
 - [인천계양 A17블록 신혼희망타운(공공분양)(본청약)](https://visitone.co.kr/danji/2026820010/): 인천광역시 계양구 귤현동, · 아파트 309세대 · 계약 예정 · 접수 2026-10-19 · 분양가 5억 717만 ~ 5억 844만
 - [익산 부송에코르 10년 공공임대주택](https://visitone.co.kr/danji/2026000402/): 전북특별자치도 익산시 부송동 · 아파트 300세대 · 계약 예정 · 접수 2026-10-22 · 분양가 7,200만
 - [고덕강일지구 3단지 토지임대부(본청약)](https://visitone.co.kr/danji/2026000373/): 서울특별시 강동구 강일동 · 아파트 1,305세대 · 계약 예정 · 접수 2026-10-26 · 분양가 2억 9,567만 ~ 3억 9,050만
@@ -136,7 +136,7 @@
 - [일광 THE S](https://visitone.co.kr/danji/2026000588/): 부산광역시 기장군 일광읍 · 아파트 1,968세대 · 계약 진행중 · 접수 2026-12-07 · 분양가 9억 7,000만 ~ 41억
 - [송도 대광로제비앙 모아엘가](https://visitone.co.kr/danji/2026000574/): 인천광역시 연수구 송도동 · 아파트 592세대 · 계약 진행중 · 접수 2026-12-07 · 분양가 8억 8,200만 ~ 8억 8,800만
 - [세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L11블록, 꽃나루마을 28단지)](https://visitone.co.kr/danji/2026000573/): 세종특별자치시 합강동 40번지 · 아파트 507세대 · 계약 진행중 · 접수 2026-12-07 · 분양가 6억 3,830만 ~ 6억 5,790만
-- [세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L8블록, 꽃나루마을 26단지)](https://visitone.co.kr/danji/2026000572/): 세종특별자치시 합강동 산74-1번지 · 아파트 218세대 · 계약 예정 · 접수 2026-12-07 · 분양가 6억 4,400만 ~ 6억 6,380만
+- [세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L8블록, 꽃나루마을 26단지)](https://visitone.co.kr/danji/2026000572/): 세종특별자치시 합강동 산74-1번지 · 아파트 218세대 · 계약 진행중 · 접수 2026-12-07 · 분양가 6억 4,400만 ~ 6억 6,380만
 - [세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L7블록, 꽃나루마을 24단지)](https://visitone.co.kr/danji/2026000571/): 세종특별자치시 합강동 산74-1번지 · 아파트 648세대 · 계약 진행중 · 접수 2026-12-07 · 분양가 6억 5,660만 ~ 6억 5,670만
 - [세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L6블록, 꽃나루마을 16단지)](https://visitone.co.kr/danji/2026000570/): 세종특별자치시 합강동 171-3번지 · 아파트 818세대 · 계약 진행중 · 접수 2026-12-07 · 분양가 6억 5,470만 ~ 6억 8,060만
 - [병점복합타운 주복1블록 공공분양](https://visitone.co.kr/danji/2026000611/): 경기도 화성시 병점구 · 아파트 726세대 · 계약 예정 · 접수 2026-12-07 · 분양가 5억 89만 ~ 6억 9,218만
@@ -148,9 +148,9 @@
 - [의왕역 한신더휴(조합원 취소분)](https://visitone.co.kr/danji/2026000618/): 경기도 의왕시 삼동 · 아파트 16세대 · 계약 예정 · 접수 2026-12-14 · 분양가 5억 5,700만 ~ 9억 6,200만
 - [의정부법조타운지구 S1블록 공공분양주택](https://visitone.co.kr/danji/2026000621/): 경기도 의정부시 고산동 · 아파트 354세대 · 당첨 발표 대기 · 접수 2026-12-15 · 분양가 4억 4,770만 ~ 6억 1,581만
 - [의정부법조타운지구 S3블록 공공분양주택](https://visitone.co.kr/danji/2026000617/): 경기도 의정부시 고산동 · 아파트 544세대 · 당첨 발표 대기 · 접수 2026-12-15 · 분양가 4억 4,794만 ~ 5억 9,374만
-- [형곡 센트럴 아테라](https://visitone.co.kr/danji/2026910317/): 경상북도 구미시 형곡동 · 무순위 72세대 · 계약 예정 · 접수 2026-12-16 · 분양가 3억 8,200만
+- [형곡 센트럴 아테라](https://visitone.co.kr/danji/2026910317/): 경상북도 구미시 형곡동 · 무순위 72세대 · 계약 진행중 · 접수 2026-12-16 · 분양가 3억 8,200만
 - [영등 해모로 에클라임](https://visitone.co.kr/danji/2026000634/): 전북특별자치도 익산시 영등동 · 아파트 393세대 · 당첨 발표 대기 · 접수 2026-12-21 · 분양가 2억 5,400만 ~ 5억 1,000만
-- [부경경마공원역 대방 디에트르 더리버(AP1BL)](https://visitone.co.kr/danji/2026850059/): 부산광역시 강서구 범방동 · 공공지원 민간임대 75세대 · 계약 예정 · 접수 2026-12-21 · 분양가 1억 9,380만 ~ 1억 9,522만
+- [부경경마공원역 대방 디에트르 더리버(AP1BL)](https://visitone.co.kr/danji/2026850059/): 부산광역시 강서구 범방동 · 공공지원 민간임대 75세대 · 계약 진행중 · 접수 2026-12-21 · 분양가 1억 9,380만 ~ 1억 9,522만
 
 전체 진행 단지의 핵심 정보는 [https://visitone.co.kr/llms-full.txt](https://visitone.co.kr/llms-full.txt)에 있습니다.
 
